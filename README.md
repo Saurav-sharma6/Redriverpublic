@@ -127,3 +127,17 @@ To run the project, the following tools are required:
 2. Navigate to the required test class.
 3. Right-click the test class or test method.
 4. Select Run.
+
+**Test Intent:**  
+Verify that a user can select a product, add it to the cart, 
+complete the checkout process, and receive a purchase confirmation.
+
+**Preconditions:**
+- DemoBlaze website is accessible.
+- Product is available on the website.
+
+**Expected Result:**
+- Product is successfully added to the cart.
+- Cart displays the selected product.
+- Checkout form accepts customer details.
+- Purchase confirmation is displayed after submitting the order.
