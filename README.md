@@ -128,6 +128,9 @@ To run the project, the following tools are required:
 3. Right-click the test class or test method.
 4. Select Run.
 
+
+### Scenario 1: Complete Purchase Flow
+
 **Test Intent:**  
 Verify that a user can select a product, add it to the cart, 
 complete the checkout process, and receive a purchase confirmation.
@@ -141,3 +144,33 @@ complete the checkout process, and receive a purchase confirmation.
 - Cart displays the selected product.
 - Checkout form accepts customer details.
 - Purchase confirmation is displayed after submitting the order.
+
+### Scenario 2: User Registration and Login
+
+**Test Intent:**  
+Verify that a new user can register an account and log in 
+successfully using the newly created credentials.
+
+**Preconditions:**
+- DemoBlaze website is accessible.
+- A unique username is generated for registration.
+
+**Expected Result:**
+- Registration is successful.
+- User can log in with the registered credentials.
+- Welcome message displays the logged-in username.
+
+### Scenario 3: Login with Invalid Credentials
+
+**Test Intent:**  
+Verify that the application prevents login when a user 
+attempts to log in with unregistered credentials.
+
+**Preconditions:**
+- DemoBlaze website is accessible.
+- Test credentials are not registered.
+
+**Expected Result:**
+- Login attempt is rejected.
+- Appropriate error message is displayed.
+- User remains logged out.
