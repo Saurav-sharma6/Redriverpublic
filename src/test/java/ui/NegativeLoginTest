@@ -1,0 +1,77 @@
+
+package ui;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.time.Duration;
+
+public class NegativeLoginTest {
+
+    @Test
+    public void NegativeLoginTest() {
+
+        WebDriver driver = new ChromeDriver();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        String invalidUsername = "invalidUser12345";
+        String invalidPassword = "WrongPassword123";
+
+        try {
+
+            // Step 1: Open DemoBlaze
+            driver.manage().window().maximize();
+            driver.get("https://www.demoblaze.com/");
+
+            // Step 2: Click Login
+            wait.until(ExpectedConditions.elementToBeClickable(
+                    By.id("login2"))).click();
+
+            // Step 3: Wait for Login modal
+            wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.id("loginusername")));
+
+            // Step 4: Enter invalid credentials
+            driver.findElement(By.id("loginusername"))
+                    .sendKeys(invalidUsername);
+
+            driver.findElement(By.id("loginpassword"))
+                    .sendKeys(invalidPassword);
+
+            // Step 5: Click Login button
+            driver.findElement(By.xpath("//button[text()='Log in']")).click();
+
+            // Step 6: Wait for error alert
+            wait.until(ExpectedConditions.alertIsPresent());
+
+            // Step 7: Capture and verify error message
+            String errorMessage = driver.switchTo().alert().getText();
+
+            System.out.println("Login error message: " + errorMessage);
+
+            Assert.assertTrue(
+                    errorMessage.toLowerCase().contains("user"),
+                    "Expected an error message for invalid login credentials"
+            );
+
+            // Step 8: Accept error alert
+            driver.switchTo().alert().accept();
+
+            // Step 9: Verify user is not logged in
+            Assert.assertFalse(
+                    driver.findElement(By.id("nameofuser")).isDisplayed(),
+                    "User should not be logged in"
+            );
+
+            System.out.println("Negative login test passed!");
+
+        } finally {
+            driver.quit();
+        }
+    }
+}
