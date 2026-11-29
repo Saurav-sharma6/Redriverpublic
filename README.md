@@ -1,8 +1,6 @@
 ## Project Overview
 
-This project is developed as part of the QA Automation Challenge for Red River Mutual. It demonstrates UI automation and API testing using Java-based automation tools, along with test reporting and screenshot evidence.
-
-The project focuses on automating real user workflows, validating application behavior, and documenting test execution results.
+It demonstrates UI automation and API testing using Java-based automation tools, along with test reporting and screenshot evidence.
 
 ## Technology Stack
 
@@ -17,20 +15,15 @@ The project focuses on automating real user workflows, validating application be
 
 ## Project Scope
 
-### UI Automation - DemoBlaze
+### UI 
 
 Application: https://www.demoblaze.com/
 
 UI automation is implemented using Selenium WebDriver and TestNG.
 
-#### Automated Scenarios
+####  Scenarios
 
-1. **Homepage Smoke Test**
-   - Open DemoBlaze.
-   - Verify the homepage loads successfully.
-   - Validate the page title.
-
-2. **Complete Purchase Flow**
+1. **Complete Purchase Flow**
    - Open the DemoBlaze homepage.
    - Select Samsung Galaxy S6.
    - Verify product details.
@@ -61,17 +54,26 @@ Planned test coverage:
 
 ## Project Structure
 
-```text
-Redriver
-├── src
-│   ├── main
-│   └── test
-├── reports
-│   ├── screenshots
+
+Redriver/
+├── .mvn/
+├── reports/
+│   ├── screenshots/
 │   └── index.html
+├── src/
+│   ├── main/
+│   └── test/
+│       └── java/
+│           ├── reporting/
+│           │   └── ExtentManager.java
+│           └── ui/
+│               ├── AddToCartTest.java
+│               ├── CategoryTest.java
+│               └── DemoBlazeTest.java
+├── .gitignore
 ├── pom.xml
 └── README.md
-```
+
 
 ## Framework Design
 
@@ -154,6 +156,4 @@ The objective of this project is to demonstrate practical QA automation skills, 
 - Screenshot evidence
 - Automation framework setup and organization
 
-## Author
 
-QA Automation Challenge - Red River Mutual
