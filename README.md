@@ -1,10 +1,10 @@
 ## Project Overview
 
-It demonstrates UI automation and API testing using Java-based automation tools, along with test reporting and screenshot evidence.
+The project includes UI automation, positive and negative test scenarios, and test execution reports with screenshot evidence.
 
 ## Technology Stack
 
-- Java 21
+- Java
 - Selenium WebDriver
 - TestNG
 - Maven
@@ -15,42 +15,55 @@ It demonstrates UI automation and API testing using Java-based automation tools,
 
 ## Project Scope
 
-### UI 
+### UI Automation
 
-Application: https://www.demoblaze.com/
+**Application:** [DemoBlaze](https://www.demoblaze.com/)
 
-UI automation is implemented using Selenium WebDriver and TestNG.
+The UI tests focus on validating different user journeys on DemoBlaze, including purchasing a product, creating an account and logging in, and handling login attempts with invalid credentials.
 
-####  Scenarios
+### Automated Scenarios
 
-1. **Complete Purchase Flow**
-   - Open the DemoBlaze homepage.
-   - Select Samsung Galaxy S6.
-   - Verify product details.
-   - Add the product to the cart.
-   - Accept the confirmation alert.
-   - Navigate to the shopping cart.
-   - Verify the selected product is present in the cart.
-   - Open the Place Order checkout form.
-   - Enter customer and payment details.
-   - Submit the purchase.
-   - Verify the purchase confirmation message.
+#### 1. Complete Purchase Flow
 
-### API Automation - Contact List API
+This test follows the process of a customer purchasing a product from the website.
 
-API: https://thinking-tester-contact-list.herokuapp.com/
+- Open the DemoBlaze homepage.
+- Select Samsung Galaxy S6.
+- Verify the product details.
+- Add the product to the cart.
+- Accept the confirmation alert.
+- Navigate to the cart.
+- Verify that the selected product is present.
+- Open the checkout form.
+- Enter customer and payment details.
+- Submit the order.
+- Verify the purchase confirmation message.
 
-API automation is planned using Rest Assured and TestNG.
+#### 2. User Registration and Login
 
-Planned test coverage:
+This test verifies that a new user can create an account and successfully log in using the registered credentials.
 
-- User registration and authentication
-- Create a contact
-- Retrieve contacts
-- Update a contact
-- Delete a contact
-- Validate API responses and status codes
-- Validate response data
+- Open the DemoBlaze homepage.
+- Open the Sign Up form.
+- Enter a unique username and password.
+- Submit the registration form.
+- Verify the registration confirmation message.
+- Open the Login form.
+- Enter the newly registered credentials.
+- Submit the login form.
+- Verify that the welcome message is displayed for the logged-in user.
+
+#### 3. Negative Login Test
+
+This test checks how the application handles a login attempt using credentials for a user who has not registered.
+
+- Open the DemoBlaze homepage.
+- Open the Login form.
+- Enter an unregistered username and password.
+- Submit the login form.
+- Verify that an error message is displayed.
+- Confirm that the user is not logged in.
+
 
 ## Project Structure
 
@@ -68,43 +81,37 @@ Redriver/
 │           │   └── ExtentManager.java
 │           └── ui/
 │               ├── AddToCartTest.java
-│               ├── CategoryTest.java
+│               ├── RegistrationLoginTest.java
+│               ├── NegativeLoginTest.java
 │               └── DemoBlazeTest.java
 ├── .gitignore
 ├── pom.xml
 └── README.md
 
 
-## Framework Design
+## Framework and Reporting
 
-- **Selenium WebDriver:** Automates browser interactions.
-- **TestNG:** Manages and executes automated tests.
-- **Maven:** Manages project dependencies and build execution.
-- **Rest Assured:** Supports API automation.
-- **Extent Reports:** Generates visual test execution reports.
-- **Screenshots:** Captures evidence during test execution.
+- **Selenium WebDriver:** Used to interact with the web application and automate user actions.
+- **TestNG:** Used to organize, execute, and validate automated test cases.
+- **Maven:** Used to manage project dependencies and build configuration.
+- **Rest Assured:** Will be used for API automation.
+- **Extent Reports:** Used to generate HTML test execution reports.
+- **Screenshots:** Captured during test execution to provide visual evidence of test results.
 
-## Test Reporting
+## Test Reports
 
-Extent Reports is used to generate HTML reports for automated test execution.
+Extent Reports is used to generate a report that makes it easier to review the test execution results.
 
-Reports include:
+The report includes:
 
-- Test case names
-- Test execution status
-- Test steps and logs
-- Screenshots
-- Failure details
-
-Report location:
-
-```text
-reports/index.html
-```
+- Test names and execution status.
+- Test logs.
+- Screenshots.
+- Failure details, when applicable.
 
 ## Prerequisites
 
-Before running the project, ensure the following are installed:
+To run the project, the following tools are required:
 
 - Java JDK 21
 - IntelliJ IDEA
@@ -112,48 +119,11 @@ Before running the project, ensure the following are installed:
 - Google Chrome
 - Git
 
-## How to Run UI Tests
+## Running the Tests
 
-### Using IntelliJ IDEA
+### Run from IntelliJ IDEA
 
 1. Open the project in IntelliJ IDEA.
-2. Navigate to the test class.
-3. Right-click the test method or class.
+2. Navigate to the required test class.
+3. Right-click the test class or test method.
 4. Select Run.
-
-### Using Maven
-
-Run the following command from the project root:
-
-```bash
-mvn test
-```
-
-## Test Evidence
-
-Screenshots captured during execution are stored in:
-
-```text
-reports/screenshots/
-```
-
-The Extent Report can be opened in a browser using:
-
-```text
-reports/index.html
-```
-
-## Objective
-
-The objective of this project is to demonstrate practical QA automation skills, including:
-
-- UI automation
-- Functional testing
-- End-to-end testing
-- API testing
-- Test validation and assertions
-- Test reporting
-- Screenshot evidence
-- Automation framework setup and organization
-
-
