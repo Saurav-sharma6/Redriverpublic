@@ -1,6 +1,7 @@
 
 package ui;
 
+import reporting.ExtentManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,7 +15,10 @@ import java.time.Duration;
 public class NegativeLoginTest {
 
     @Test
-    public void NegativeLoginTest() {
+    public void verifyNegativeLogin() {
+
+        ExtentManager.initializeReport();
+        ExtentManager.createTest("Negative Login Test - Invalid Credentials");
 
         WebDriver driver = new ChromeDriver();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -28,6 +32,9 @@ public class NegativeLoginTest {
             driver.manage().window().maximize();
             driver.get("https://www.demoblaze.com/");
 
+            ExtentManager.logInfo("Opened DemoBlaze homepage");
+            ExtentManager.captureScreenshot(driver, "01_negative_login_homepage");
+
             // Step 2: Click Login
             wait.until(ExpectedConditions.elementToBeClickable(
                     By.id("login2"))).click();
@@ -36,12 +43,18 @@ public class NegativeLoginTest {
             wait.until(ExpectedConditions.visibilityOfElementLocated(
                     By.id("loginusername")));
 
+            ExtentManager.logInfo("Login modal opened");
+            ExtentManager.captureScreenshot(driver, "02_negative_login_modal");
+
             // Step 4: Enter invalid credentials
             driver.findElement(By.id("loginusername"))
                     .sendKeys(invalidUsername);
 
             driver.findElement(By.id("loginpassword"))
                     .sendKeys(invalidPassword);
+
+            ExtentManager.logInfo("Entered invalid login credentials");
+            ExtentManager.captureScreenshot(driver, "03_invalid_credentials_entered");
 
             // Step 5: Click Login button
             driver.findElement(By.xpath("//button[text()='Log in']")).click();
@@ -52,15 +65,19 @@ public class NegativeLoginTest {
             // Step 7: Capture and verify error message
             String errorMessage = driver.switchTo().alert().getText();
 
-            System.out.println("Login error message: " + errorMessage);
+            ExtentManager.logInfo("Login error message: " + errorMessage);
 
             Assert.assertTrue(
                     errorMessage.toLowerCase().contains("user"),
                     "Expected an error message for invalid login credentials"
             );
 
+            ExtentManager.logPass("Invalid login error message verified");
+
             // Step 8: Accept error alert
             driver.switchTo().alert().accept();
+
+            ExtentManager.captureScreenshot(driver, "04_login_error_alert_accepted");
 
             // Step 9: Verify user is not logged in
             Assert.assertFalse(
@@ -68,10 +85,29 @@ public class NegativeLoginTest {
                     "User should not be logged in"
             );
 
+            ExtentManager.logPass("User was not logged in");
+            ExtentManager.captureScreenshot(driver, "05_negative_login_verified");
+
+            ExtentManager.logPass("Negative login test completed successfully");
+
             System.out.println("Negative login test passed!");
 
+        } catch (AssertionError e) {
+
+            ExtentManager.logFail("Assertion failed: " + e.getMessage());
+            ExtentManager.captureScreenshot(driver, "negative_login_failure");
+            throw e;
+
+        } catch (Exception e) {
+
+            ExtentManager.logFail("Test failed: " + e.getMessage());
+            ExtentManager.captureScreenshot(driver, "negative_login_failure");
+            throw new RuntimeException(e);
+
         } finally {
+
             driver.quit();
+            ExtentManager.flushReport();
         }
     }
 }
